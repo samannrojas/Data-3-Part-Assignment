@@ -1,0 +1,236 @@
+---
+title: "Assignment 2: Initial Findings Memo"
+author: "[Samantha Rojas]"
+format: 
+  pdf:
+    documentclass: article
+    fontsize: 11pt
+    margin-left: 1in
+    margin-right: 1in
+    margin-top: 1in
+    margin-bottom: 1in
+editor: visual
+---
+
+# Assignment 2: "The First Look"
+
+## Conceptual Focus
+
+This assignment covers **Chapter 13: Descriptive Statistics and Visualization**. Last week, we finished our "mise en place." Now, we need to find the "story" in the data. This is where we find the "wow" insights for the client. As your slides note, we will use two toolkits: \* **Descriptive Statistics:** Summarizing data with precision (e.g., `summary()`, `count()`). \* **Data Visualization:** Summarizing data with intuitive pictures (e.g., `ggplot2`).
+
+------------------------------------------------------------------------
+
+# Initial Insights Memo
+
+**To:** Alex Chen (Director of Insights)
+
+**From:** \[Samantha Rojas\]
+
+**Subject:** Initial Insights for 2025 Digital Landscape Brief
+
+## Section 1: Sample Snapshot
+
+```{r}
+#| label: "chunk-setup"
+#| echo: true
+#| message: false
+#| warning: false
+
+library(tidyverse)
+load("w144_wrangled.RData") # Load data from Assignment 1
+```
+
+\[The sample includes hundreds of respondents who took the survey in English. Most people in the sample identify as Democrats or Republicans, with fewer identifying as Independent or Other. Looking at race and ethnicity, most respondents are White non-Hispanic, followed by Black non-Hispanic, Hispanic, Asian non-Hispanic, and a few Other or Mixed race. This means our sample has a mix of political and racial groups, but some groups, like White respondents, are more common than others.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-desc-cat"
+# This chunk runs the code from the appendix 
+# and displays ONLY the output tables.
+```
+
+## Section 2: Potential Client-Facing Insights
+
+\[Caption/Title: Most respondents use 1 or 2 social media platforms, with fewer using 3 or 4.
+
+The data is right-skewed, meaning most people use only a few platforms. This tells us that the “average” social media user in this sample tends to stick to one or two platforms rather than using many.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-viz-hist"
+# This chunk displays the histogram.
+```
+
+\[Caption: This chart shows the number of respondents by political affiliation. Most respondents identify as either Democrat or Republican, while relatively few identify as Independent/Other or did not disclose their affiliation.
+
+The audience is largely split between the two major parties, with very few outside that divide.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-viz-bar"
+# This chunk displays the bar chart.
+```
+
+\[Caption: The boxplot shows the distribution of the number of social media platforms used. grouped by political affiliation, both Democrats and Republicans tend to use more platforms on average, while Independents/Others and N/A respondents use fewer.
+
+Based on the Visual, platform use habits appear to differ slightly by political affiliation, with major-party respondents engaging with more social media platforms.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-viz-boxplot"
+# This chunk displays the boxplot.
+```
+
+\[Caption: The stacked bar chart displays the proportion of TikTok users across different race and ethnicity groups.
+
+The chart suggests that TikTok's user base is not evenly distributed, with some racial/ethnic groups representing a larger share of users than others. This information is important for the non-profit client because it can help tailor outreach and engagement strategies to the demographics most active on the platform\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-viz-stackedbar"
+# This chunk displays the stacked bar chart.
+```
+
+\[caption: The faceted histogram shows the distribution of Facebook Purpose Scores Democrats, Independents/Other, and Republicans. Democrats and Republicans appear to have higher and more concentrated purpose scores, while Independents/Other show a wider spread.
+
+This Suggests that Facebook use may be more intentional or goal oriented among Democrats and Republicans compared to Independents/Others\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-viz-facet"
+# This chunk displays the faceted histogram.
+```
+
+\newpage
+
+# Appendix: R Code and Commentary
+
+## 1. Setup
+
+\[In this setup chunk, we are loading the tidyverse package, which provides tools for data manipulation and visualization in R. The load("w144_wrangled.RData") command loads the pre-processed dataset from Assignment 1 into the R environment, making all the variables and cleaned data available for analysis in this assignment.
+
+**TIDYVERSE CHUNK IS LOCATED AT TOP OF DOCUMENT**\]
+
+```{r}
+
+```
+
+## 2. Descriptive Statistics (Categorical)
+
+\[In this chunk, we are summarizing the distribution of two categorical variables in our dataset: party_simple (political affiliation) and f_racethnmod (race/ethnicity). The count() function counts the number of respondents in each category, making a frequency table. Then, mutate(percent = n / sum(n)) calculates the amount of respondents in each category by dividing each count (n) by the total number of respondents. These tables allow us to see how our sample is composed in terms of political affiliation and race/ethnicity, giving a sense of representation and any potential imbalances in the dataset.\]
+
+```{r}
+#| label: "chunk-desc-cat"
+#| echo: true
+
+# Get frequencies for party_simple
+# Hint: Use count() on the 'party_simple' variable, then use mutate() to calculate the percent.
+w144_wrangled %>%
+  count(party_simple) %>%
+  mutate(percent = n / sum(n))
+
+# Get frequencies for f_racethnmod
+# Hint: Use count() on the 'f_racethnmod' variable, then use mutate() to calculate the percent.
+w144_wrangled %>%
+  count(f_racethnmod) %>%
+  mutate(percent = n / sum(n))
+```
+
+## 3. Descriptive Statistics (Numeric)
+
+\[In this chunk, we are looking at summary statistics for two numeric variables: platform_count (the number of social media platforms used) and fb_purpose_score (the Facebook purpose score). The summary() function provides important numbers including the minimum, 1st quartile, median, mean, 3rd quartile, and maximum. The mean is the average, while the median is the middle value when all observations are ordered. Comparing the mean and median helps us understand the distribution of the data. If they are very different, it can indicate skewness or outliers, which is important for interpreting what a "typical" value looks like in our sample.\]
+
+```{r}
+#| label: "chunk-desc-num"
+#| echo: true
+
+# Get summary for platform_count
+# Hint: Use summary() on the 'platform_count' variable.
+summary(w144_wrangled$platform_count) # Try summary(your_variable)
+
+# Get summary for fb_purpose_score
+# Hint: Use summary() on the 'fb_purpose_score' variable.
+summary(w144_wrangled$fb_purpose_score) # Try summary(your_variable)
+```
+
+## 4. Visualization (Single Numeric)
+
+\[In this chunk, we are creating a histogram to visualize the distribution of the platform_count variable. The ggplot() function sets up the plot, and the aes() (aesthetic) argument tells ggplot which variable to map to which axis. The geom_histogram() layer specifies that we want a histogram, with binwidth = 1 defining the size of each bin, fill controlling the bar color, and color controlling the border color. The labs() function adds a descriptive title and labels. This plot helps us see how many social media platforms respondents typically use and whether the distribution is symmetric, skewed, or has peaks.\]
+
+```{r}
+#| label: "chunk-viz-hist"
+#| echo: true
+
+# Create a histogram of platform_count
+# Skeleton: Fill in the variable for x
+ggplot(w144_wrangled, aes(x = platform_count)) +
+  geom_histogram(binwidth = 1, fill = "steelblue", color = "white") +
+  labs(title = "Distribution of Platform Count", x = "Number of Platforms Used", y = "Count")
+```
+
+## 5. Visualization (Single Categorical)
+
+\[This chunk creates a bar chart to show the distribution of the party_simple variable. In ggplot(), the aes() argument places the party_simple variable on the x-axis. The geom_bar() layer tells ggplot to create a bar for each category, where the height represents the count of respondents in that category. The fill sets the bar color, and labs() adds a title and labels. This chart helps us quickly see which political groups are most represented in the sample.\]
+
+```{r}
+#| label: "chunk-viz-bar"
+#| echo: true
+
+# Create a bar chart of party_simple
+# Skeleton: Fill in the variable for x
+ggplot(w144_wrangled, aes(x = party_simple)) +
+  geom_bar(fill = "steelblue") +
+  labs(title = "Distribution of Political Affiliation", x = "Party", y = "Count")
+```
+
+## 6. Visualization (Numeric by Categorical)
+
+\[This chunk creates a boxplot to compare platform_count across political affiliations (party_simple). In aes(), the x-axis represents party and the y-axis represents the number of platforms used. The geom_boxplot() layer summarizes the distribution for each party, showing the median, quartiles, and potential outliers. From this chart, we can see whether platform use differs by party and whether any group tends to use more or fewer social media platforms on average.\]
+
+```{r}
+#| label: "chunk-viz-boxplot"
+#| echo: true
+
+# Create a boxplot of platform_count by party_simple
+# Skeleton: Fill in the variables for x and y
+ggplot(w144_wrangled, aes(x = party_simple, y = platform_count)) +
+  geom_boxplot() +
+  labs(title = "Platform Use by Political Party", x = "Party", y = "Number of Platforms")
+```
+
+## 7. Visualization (Categorical by Categorical)
+
+\[This chunk creates a stacked bar chart showing TikTok use (uses_tiktok) across different race/ethnicity groups (f_racethnmod). The aes() places f_racethnmod on the x-axis and uses_tiktok to the fill color, with as.factor() making sure that 0/1 values are looked at as categories rather than continuous numbers. The geom_bar(position = "fill") argument scales each bar to the same height, showing the proportion of TikTok users within each group rather than raw counts. This lets us compare the relative usage of TikTok across racial/ethnic groups regardless of sample size differences.\]
+
+```{r}
+#| label: "chunk-viz-stackedbar"
+#| echo: true
+
+# Create a filled stacked bar chart of TikTok use by f_racethnmod
+# Skeleton: Fill in the variables for x and fill
+w144_wrangled %>%
+  filter(!is.na(f_racethnmod) & !is.na(uses_tiktok)) %>%
+  ggplot(aes(x = f_racethnmod, fill = as.factor(uses_tiktok))) +
+  geom_bar(position = "fill") +
+  labs(title = "Proportion of TikTok Use by Race/Ethnicity", 
+       x = "Race/Ethnicity", 
+       y = "Proportion", fill = "Uses TikTok")
+```
+
+## 8. Visualization (Small Multiples)
+
+\[This chunk creates separate histograms of fb_purpose_score for each political party using facet_wrap(\~ party_simple). The facet_wrap() function splits the data by the party_simple variable, producing a small multiple (one histogram per party) rather than combining all data into a single plot. This is more usueful than one histogram because it allows us to compare the distribution of Facebook purpose scores across parties side by side, revealing differences that could be hidden in an aggregated view.\]
+
+```{r}
+#| label: "chunk-viz-facet"
+#| echo: true
+
+# Create faceted histograms of fb_purpose_score by party_simple
+# Skeleton: Fill in the variable for x and the facet variable
+w144_wrangled %>%
+  filter(!is.na(fb_purpose_score) & !is.na(party_simple)) %>%
+  ggplot(aes(x = fb_purpose_score)) +
+  geom_histogram(binwidth = 1) +
+  facet_wrap(~ party_simple) +
+  labs(title = "Facebook 'Purpose' Score by Party", x = "FB Purpose Score", y = "Count")
+```
