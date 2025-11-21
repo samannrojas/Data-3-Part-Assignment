@@ -1,0 +1,192 @@
+---
+title: "Assignment 3: Statistical Findings Memo"
+author: "[Samantha Rojas]"
+format: 
+  pdf:
+    documentclass: article
+    fontsize: 11pt
+    margin-left: 1in
+    margin-right: 1in
+    margin-top: 1in
+    margin-bottom: 1in
+editor: visual
+---
+
+# Assignment 3: "The Leap"
+
+## Conceptual Focus
+
+This assignment covers **Chapter 14: Making Inferences**. In Week 13, we *described* our sample (e.g., "In our sample, Group A used more platforms"). Now, we must *verify* these findings. As your slides state, this is the "leap of faith" from our sample to the population.
+
+Our core question is: "Is the difference I see in my sample 'real'... or could it just be a fluke due to random chance?" We will use **Hypothesis Testing** (and p-values) to answer this, and we'll use the correct test for each job based on your **PowerPoint (Slide 23)**.
+
+------------------------------------------------------------------------
+
+# Statistical Findings Memo
+
+**To:** Alex Chen (Director of Insights)
+
+**From:** \[Samantha Rojas\]
+
+**Subject:** Statistical Verification for 2025 Digital Landscape Brief
+
+This memo formally tests the key patterns identified in our descriptive analysis. The goal is to verify that these findings are statistically significant and not just a fluke of our sample before we present them to the client. All tests use an alpha level of $\alpha = .05$.
+
+```{r}
+#| label: "chunk-setup"
+#| echo: true
+#| message: false
+#| warning: false
+
+library(tidyverse)
+load("w144_wrangled.RData") # Load data from Assignment 1
+```
+
+## RQ 1: Association (TikTok & Politics)
+
+**Research Question:** Is there a significant *association* between political party (`party_simple`) and using TikTok (`uses_tiktok`)?
+
+**Hypotheses:** \* **H0 (Null):** There is no association between `party_simple` and `uses_tiktok` in the population. \* **HA (Alternative):** There is an association between `party_simple` and `uses_tiktok` in the population.
+
+**Results:** \[The `chisq.test` output will appear below.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-test-chisq"
+# This chunk displays the Chi-Square test output
+```
+
+**Decision:** \[p-value = 0.0000057 \< 0.05 → Reject H0\]
+
+**Conclusion:** \[The data shows that political party and TikTok use are significantly related. In this sample, Democrats are more likely to use TikTok than Republicans or Independents/Other, suggesting a link between party affiliation and TikTok usage\]
+
+------------------------------------------------------------------------
+
+## RQ 2: Difference (Device Type)
+
+**Research Question:** Is there a significant *difference* in social media adoption (`platform_count`) between respondents who took the survey on a PC versus a Smartphone?
+
+**Hypotheses:** \* **H0 (Null):** The mean `platform_count` is the same for PC and Smartphone users in the population. \* **HA (Alternative):** The mean `platform_count` is different for PC and Smartphone users in the population.
+
+**Results:** \[The `t.test` output will appear below.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-test-ttest"
+# This chunk displays the t-test output
+```
+
+**Decision:** \[The p-value (5.532e-08) is much smaller than 0.05, so we **reject H0**. There is a statistically significant difference in the average number of platforms used between the two device types.\]
+
+**Conclusion:** \[Device type seems to be related to the number of platforms a person uses. On average, users in group 1 have a mean platform count of 1.34, while users in group 2 have a mean of 1.86, indicating that group 2 tends to use more platforms that group 1.\]
+
+------------------------------------------------------------------------
+
+## RQ 3: Difference (Party & Platform Count)
+
+**Research Question:** Is there a significant *difference* in the mean number of platforms used (`platform_count`) across our three `party_simple` groups?
+
+**Hypotheses:** \* **H0 (Null):** The mean `platform_count` is the same for all three `party_simple` groups in the population. \* **HA (Alternative):** At least one group's mean `platform_count` is different from the others.
+
+**Results (ANOVA):** \[The `aov` output will appear below.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-test-anova"
+# This chunk displays the ANOVA test output
+```
+
+**Results (Post-Hoc Test):** \[The `TukeyHSD` output will appear below.\]
+
+```{r}
+#| echo: false
+#| ref.label: "chunk-test-tukey"
+# This chunk displays the TukeyHSD test output
+```
+
+**Decision:** \[The overall ANOVA is significant , so we reject the null hypothesis that all political party groups use the same number of platforms.\]
+
+**Conclusion:** \[The TukeyHSD test shows that Democrats use more platforms than more Independents/Other (0.0029) and Republicans (0.0002), while the different between Republicans and Independents/Other is not significant. This indicates that political affiliation is related to the number of platforms people use, with Democrats using the most platforms on average.\]
+
+------------------------------------------------------------------------
+
+## Final Discussion
+
+\[Across the three tests, we see a consistent pattern: social media use is related to both political affiliation and device type. The chi-square test shows that political party is associated with TikTok use, with Democrats more likely to use TikTok than Republicans or Independents/Other. The ANOVA and TukeyHSD test indicate that Democrats also use more social media platforms overall compared to other party groups. Finally, the t-test shows that device type matters: users of one device type (ex. smartphones) tend to use more platforms than users of the other device type (ex. laptops).\]
+
+\[**Pedagogical Prompt:** While the t-test for device type has the smallest p-value, the most important finding is the relationship between political affiliation and platform use. This is meaningful because it highlights how social media usage patterns differ across audiences, which can inform targeted communication, outreach, or marketing strategies. Statistical significance (p-value) shows that these differences are real, but the client will care most about who is using which platforms and how many, not just that the difference exists.\]
+
+\newpage
+
+# Appendix: R Code and Commentary
+
+## 1. Setup
+
+\[This code chunk sets up the environment. It first loads the tidyverse library, which provides tools for data manipulation, visualization, and analysis in R. Then, it loads the pre-wrangled dataset from Assignment 1, which contains the cleaned and prepared variables that will be used in all analyses. Loading the dataset ensures that all variables are ready for use in the statistical tests and visualizations that follow.
+
+TIDYVERSE CHUNK IS LOCATED AT TOP OF DOCUMENT\]
+
+```{r}
+
+```
+
+## 2. RQ 1: Chi-Square Test
+
+\[The chi-square test is the appropriate test for RQ 1 because both of the variables are categorical. The variable party_simple represents political party affiliation with categories such as Democrat, Republican, and Independent/Other, while uses_tiktok indicates whether a respondent uses TikTok (Yes or No). The chi-square test evaluates whether the counts of TikTok users changes across political party categories. Since we are interested in whether there is a relationship between party affiliation and TikTok use based on frequency counts, chisq.test is the right test to use.\]
+
+```{r}
+#| label: "chunk-test-chisq"
+#| echo: true
+
+# Create a contingency table
+# Hint: Use the table() function on your two categorical variables
+tiktok_party_table <- table(w144_wrangled$uses_tiktok, w144_wrangled$party_simple)
+
+# Run the test
+# Hint: Use the chisq.test() function on your table
+chisq.test(tiktok_party_table)
+```
+
+## 3. RQ 2: Independent Samples t-test
+
+\[This test is appropriate because platform_count is a continuous variable and device_type_w144 is a categorical variable with two groups. A Welch t-test shows a significant different in the average number of social media platform used by device type (t = -5.54, p\< 0.001), indicating that device type is associated with how many platforms a respondent uses.\]
+
+```{r}
+#| label: "chunk-test-ttest"
+#| echo: true
+
+# Filter the data to include only PC (1) and Smartphone (2) users
+device_data <- w144_wrangled |>
+  filter(device_type_w144 == 1 | device_type_w144 == 2)
+
+# Run the t-test
+# Hint: Use t.test(numeric_var ~ categorical_var, data = ...)
+t.test(platform_count ~ device_type_w144, data = device_data)
+```
+
+## 4. RQ 3: ANOVA & TukeyHSD
+
+\[For RQ 3, ANOVA is the right test because we are comparing the average number of platforms used (platform_count) across three political party groups: Democrat, Republican, and Independent/Other. This is different from RQ 2, which only compared two groups using a t-test. ANOVA tells us if there is a significant difference in means among all the groups. The TukeyHSD test is used after ANOVA to find out which specific groups are different from each other. Here, it shows that Democrats use more platforms than both Republicans and Independents/Other, while Republicans and Independents/Other are not significantly different from each other.\]
+
+```{r}
+#| label: "chunk-test-anova"
+#| echo: true
+#| results: "hide" 
+# Hide results here so they can be shown by the next chunk
+
+# Run the ANOVA
+# Hint: Use aov(numeric_var ~ categorical_var, data = ...)
+anova_model <- aov(platform_count ~ party_simple, data = w144_wrangled)
+
+# Get the summary table
+summary(anova_model)
+```
+
+```{r}
+#| label: "chunk-test-tukey"
+#| echo: true
+
+# Run the Post-Hoc Test
+# Hint: Use TukeyHSD() on your anova_model
+TukeyHSD(anova_model)
+```
